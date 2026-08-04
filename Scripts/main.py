@@ -119,6 +119,14 @@ def process_attendance():
     print("\nOutput Folder:")
     print(output_folder)
 
+    # Ensure the workbook dependency is available before UI-driven processing
+    try:
+        import openpyxl  # noqa: F401
+    except ModuleNotFoundError as e:
+        print("❌ Missing dependency:", e)
+        print("Install dependencies with: pip install -r ../requirements.txt")
+        return
+
     print("\n========== CREATING IMAGE ==========\n")
 
     try:
